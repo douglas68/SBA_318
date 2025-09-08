@@ -1,0 +1,29 @@
+{
+  "name": "sba_318",
+  "version": "1.0.0",
+  "description": "1.  `touch server.js` - create a server.js file 2.  `npm init -y` - command to create package.json and auto populate 3.  change all `server.js` to  `server.mjs` in dir & papckage.json 4.  **optional** Install nodemon locally, if not installed globally `npm i --save-dev nodemon` 5.  Create nodemon start script in package.json `\"dev\": \"nodemon server.js\"` 6.  `npm i express` - installs express dependancy to package.json",
+  "main": "server.mjs",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.mjs",
+    "dev": "nodemon server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/douglas68/SBA_318.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/douglas68/SBA_318/issues"
+  },
+  "homepage": "https://github.com/douglas68/SBA_318#readme",
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
