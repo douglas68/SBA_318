@@ -2,7 +2,7 @@
 import express from "express";
 import log from "./middleware/logging.mjs";
 import globalErr from "./middleware/globalErr.mjs";
-import routes from "./routes/quoteRuotes.mjs";
+import routes from "./routes/quoteRoutes.mjs";
 import fs from "fs";
 
 
