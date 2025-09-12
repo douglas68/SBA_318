@@ -6,13 +6,14 @@ import routes from "./routes/quoteRoutes.mjs";
 import fs from "fs";
 import authorRoutes from "./routes/authorRoutes.mjs";
 import commentRoutes from "./routes/commentRoutes.mjs";
+import { quotes } from "./data/quotes.mjs";
 
 
 //SETUP
 const app = express();
 const PORT = 3000;
 
-app.use(express.static("./styles"));
+app.use(express.static("."));
 
 
 

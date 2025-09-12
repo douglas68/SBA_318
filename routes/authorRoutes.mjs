@@ -4,15 +4,17 @@ const router = express.Router();
 
 //create
 router.post("/", (req, res) => {
-  let { name } = req.body;
+  const { name } = req.body;
 
-  let newDBEntry = {
-    id: authors.length,
-    name,
-  };
+  if (!name) {
+    return res.status(400).send("Name are required");
+  }
 
-  quotes.push(newDBEntry);
+  const id = (authors.at(-1)?.id ?? 0) + 1;
 
+  const newDBEntry = { id, name };
+
+  authors.push(newDBEntry);
   res.status(201).redirect("/home");
 });
 
@@ -24,20 +26,24 @@ router.get("/", (req, res) => {
 //put
 router.put("/:id", (req, res) => {
   let id = Number(req.params.id);
+  const i = authors.findIndex(c => c.id === id);
+  if (i === -1) return res.status(404).json({ msg: "Author not found" });
+  
+  const{ name } = res.body;
+  if( name !== undefined) authors[i].userId = Number(userId);
 
-  authors.splice(id, 1, { id, name: req.body.name });
-
-  res.json({ msg: "Author Updated", item: req.body });
+  res.json({ msg: "Author Updated", item: authors[i]});
 });
 
 //delete
 router.delete("/:id", (req, res) => {
   let id = Number(req.params.id);
+  const i = authors.findIndex(c => c.id === id);
 
-  authors.splice(id, 1);
-
+  if (i === -1) return res.status(404).json({ msg: "Author not found" }); 
+  
+  authors.splice(i, 1);
   res.json({ msg: "Author deleted" });
 });
 
-
-    export default router;
+export default router;
