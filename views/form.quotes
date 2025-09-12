@@ -7,18 +7,20 @@
   </head>
   <body>
     <ul>
-  <li><a href="/home">Home</a></li>
-  <li><a href="/form">Form</a></li>
+   <li><a href="/home">Home</a></li>
+   <li><a href="/form">Quotes</a></li>
+  <li><a href="/author">Authors</a></li>
+  <li><a href="/comment">Comments</a></li>
+  
   </ul>
       <div>
       <h1>#title#</h1>
-      <form action="/some" method="POST">
-      <label>
-      #content#
-            <input type="text" />
-      </label>
-        <input type="submit" />
-      </form>
+    <form action="/api/quotes" method="POST">
+    <input name="author" required />
+    <textarea name="content" required></textarea>
+    <button type="submit">Add Quote</button>
+</form>
     </div>
+    
   </body>
 </html>

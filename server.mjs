@@ -4,6 +4,8 @@ import log from "./middleware/logging.mjs";
 import globalErr from "./middleware/globalErr.mjs";
 import routes from "./routes/quoteRoutes.mjs";
 import fs from "fs";
+import authorRoutes from "./routes/authorRoutes.mjs";
+import commentRoutes from "./routes/commentRoutes.mjs";
 
 
 //SETUP
@@ -50,7 +52,10 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 //ROUTES    
-app.use("/", routes);
+app.use("/api/quotes", routes);
+app.use("/api/comments", commentRoutes);
+app.use("/api/authors", authorRoutes);
+
 app.get("/home", (req, res) => {
   let option = {
     title: "Quote generator",
@@ -63,15 +68,23 @@ app.get("/home", (req, res) => {
 
 app.get("/form", (req, res) => {
   let option = {
-    title: "Enter quote here",
+    title: "Enter author first and then quote here",
     content: "",
   };
   res.render("form", option);
 });
 
+
 app.post("/some", (req, res) => {
-  res.send("success");
+const {author, content} = req.body;
+
+const id = (quotes.at(-1)?.id ?? 0) + 1;
+quotes.push({ id, author, content });
+
+res.redirect("/home");
 });
+
+
 
 
 //GLOBAL ERR HANDLING

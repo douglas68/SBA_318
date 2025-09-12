@@ -2,25 +2,41 @@ import express from "express";
 import { comments } from "../data/comments.mjs";
 const router = express.Router();
 
-router
-    .route("/")
-    .get((req, res) =>{
-        res.json(comments);
-        res.send("This is the Home Page"); 
-    })
-    .post((req,res) =>{
-        res.send(`Posted Quote`)
-    });
+//create
+router.post("/", (req, res) => {
+  let { name } = req.body;
 
-    router
-        .route("/:id")
-        .put((req, res) => {
-            res.send(`Put Route: Param value ${req.params.id}`);
-        })
-        .delete((req,res) =>{
-            res.send(`Delete Route: Param value ${req.params.id}`)
-        }
-    );
+  let newDBEntry = {
+    id: comments.length,
+    name,
+  };
 
+  quotes.push(newDBEntry);
+
+  res.status(201).redirect("/home");
+});
+
+//read
+router.get("/", (req, res) => {
+  res.json(comments);
+});
+
+//put
+router.put("/:id", (req, res) => {
+  let id = Number(req.params.id);
+
+  comments.splice(id, 1, { id, name: req.body.name });
+
+  res.json({ msg: "Comment Updated", item: req.body });
+});
+
+//delete
+router.delete("/:id", (req, res) => {
+  let id = Number(req.params.id);
+
+  comments.splice(id, 1);
+
+  res.json({ msg: "Comment deleted" });
+});
 
     export default router;
