@@ -57,6 +57,7 @@ app.use("/api/quotes", routes);
 app.use("/api/comments", commentRoutes);
 app.use("/api/authors", authorRoutes);
 
+// Homepage
 app.get("/home", (req, res) => {
   let option = {
     title: "Quote generator",
@@ -67,6 +68,8 @@ app.get("/home", (req, res) => {
   res.render("home", option);
 });
 
+
+/////////Quote Page
 app.get("/form", (req, res) => {
   let option = {
     title: "Enter author first and then quote here",
@@ -75,8 +78,7 @@ app.get("/form", (req, res) => {
   res.render("form", option);
 });
 
-
-app.post("/some", (req, res) => {
+app.post("/api/quotes", (req, res) => {
 const {author, content} = req.body;
 
 const id = (quotes.at(-1)?.id ?? 0) + 1;
@@ -86,6 +88,15 @@ res.redirect("/home");
 });
 
 
+app.get("/author", (req, res) => {
+  res.render("author", { title: "Add Author", content: "" });
+});
+
+
+
+app.get("/comment", (req, res) => {
+  res.render("comment", { title: "Add Comment", content: "" });
+});
 
 
 //GLOBAL ERR HANDLING

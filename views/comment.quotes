@@ -3,7 +3,7 @@
   <head>
     <title>#title#</title>
     <meta charset="UTF-8" />
-    <link ref="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <ul>
@@ -14,13 +14,12 @@
   
   </ul>
       <div>
-      <h1>#title#</h1>
-      <form action="/some" method="POST">
-      <label>
-      
-            <input type="text" />
-      </label>
-        <input type="submit" />
+      <h1>Comments</h1>
+      <form action="/api/comments" method="POST">
+      <input type="number" name="quoteId" min="1" required />
+      <input name="by" placeholder="Anonymous" />
+      <textarea name="body" required></textarea>
+      <button type="submit">Add Comment</button>
       </form>
     </div>
     
